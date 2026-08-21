@@ -1,0 +1,1077 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>기록 검색</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background: #f5f7f9;
+            color: #263746;
+
+            font-family:
+                "Noto Sans KR",
+                "Malgun Gothic",
+                Arial,
+                sans-serif;
+        }
+
+        /* 상단 */
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e7ebee;
+            padding: 25px 20px;
+        }
+
+        .header-inner {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .back {
+            border: none;
+            background: none;
+
+            padding: 0;
+            margin-bottom: 18px;
+
+            color: #8e999f;
+
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .back:hover {
+            color: #263746;
+        }
+
+        .title {
+            margin: 0;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            margin: 8px 0 0;
+
+            color: #9aa4aa;
+
+            font-size: 12px;
+        }
+
+        /* 메인 */
+
+        main {
+            width: 92%;
+            max-width: 800px;
+
+            margin: 28px auto 60px;
+        }
+
+        /* 검색창 */
+
+        .search-box {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            border: 1px solid #e6eaed;
+
+            box-shadow:
+                0 7px 22px rgba(40, 55, 70, 0.05);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 9px;
+        }
+
+        #searchInput {
+            flex: 1;
+
+            height: 52px;
+
+            padding: 0 16px;
+
+            border: 1px solid #dfe4e7;
+
+            border-radius: 11px;
+
+            background: #fafbfc;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        #searchInput:focus {
+            background: white;
+            border-color: #8796a1;
+        }
+
+        .search-button {
+            width: 80px;
+
+            border: none;
+            border-radius: 11px;
+
+            background: #34495e;
+            color: white;
+
+            font-size: 13px;
+            font-weight: 900;
+
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #263746;
+        }
+
+        /* 검색 종류 */
+
+        .filters {
+            display: flex;
+            gap: 7px;
+
+            margin-top: 10px;
+        }
+
+        .filter {
+            flex: 1;
+
+            height: 36px;
+
+            border: 1px solid #e0e5e8;
+            border-radius: 8px;
+
+            background: white;
+            color: #8d989f;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        .filter.active {
+            background: #34495e;
+            border-color: #34495e;
+            color: white;
+        }
+
+        /* 검색 전 */
+
+        #guide {
+            text-align: center;
+
+            padding: 65px 20px;
+        }
+
+        .guide-icon {
+            font-size: 38px;
+            margin-bottom: 14px;
+        }
+
+        .guide-title {
+            color: #5d6d77;
+
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .guide-text {
+            margin-top: 8px;
+
+            color: #a0a9ae;
+
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* 결과 */
+
+        #resultArea {
+            display: none;
+        }
+
+        .result-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin: 28px 3px 13px;
+        }
+
+        .result-title {
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .result-count {
+            color: #9ca5aa;
+            font-size: 11px;
+        }
+
+        /* 기록 카드 */
+
+        .record {
+            background: white;
+
+            padding: 20px;
+
+            margin-bottom: 13px;
+
+            border-radius: 17px;
+
+            border: 1px solid #e6eaed;
+
+            box-shadow:
+                0 5px 18px rgba(40, 55, 70, 0.04);
+        }
+
+        .record-date {
+            display: inline-block;
+
+            padding: 7px 10px;
+
+            margin-bottom: 15px;
+
+            background: #eef2f4;
+
+            border-radius: 8px;
+
+            color: #536570;
+
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .item {
+            display: flex;
+
+            padding: 7px 0;
+
+            border-bottom: 1px solid #f0f2f4;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            width: 70px;
+            flex-shrink: 0;
+
+            color: #9ba4aa;
+
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .value {
+            color: #53636d;
+
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* 말씀 */
+
+        .message-area {
+            margin-top: 16px;
+
+            padding-top: 16px;
+
+            border-top: 1px solid #edf0f2;
+        }
+
+        .message-title {
+            color: #8d989f;
+
+            font-size: 11px;
+            font-weight: 900;
+
+            margin-bottom: 8px;
+        }
+
+        .message {
+            background: #f7f8fa;
+
+            border-radius: 10px;
+
+            padding: 12px;
+
+            margin-top: 6px;
+        }
+
+        .speaker {
+            color: #34495e;
+
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .topic {
+            margin-top: 4px;
+
+            color: #697780;
+
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* 결과 없음 */
+
+        .empty {
+            text-align: center;
+
+            background: white;
+
+            border-radius: 17px;
+
+            padding: 55px 20px;
+
+            border: 1px solid #e6eaed;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty-title {
+            color: #667680;
+
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .empty-text {
+            margin-top: 8px;
+
+            color: #a1a9ae;
+
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* 하단 */
+
+        footer {
+            text-align: center;
+
+            margin-top: 45px;
+
+            color: #7d8990;
+
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        /* 모바일 */
+
+        @media (max-width: 600px) {
+
+            .title {
+                font-size: 26px;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-button {
+                width: 100%;
+                height: 48px;
+            }
+
+            .filters {
+                gap: 4px;
+            }
+
+            .filter {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-inner">
+
+        <button
+            class="back"
+            onclick="location.href='index.html'"
+        >
+            ← 초기 화면
+        </button>
+
+        <h1 class="title">
+            기록 검색
+        </h1>
+
+        <p class="subtitle">
+            이름, 말씀 주제 또는 날짜로 기록을 찾아보세요.
+        </p>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- 검색 -->
+
+    <section class="search-box">
+
+        <div class="search-row">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="이름, 말씀 주제 또는 날짜를 입력하세요"
+            >
+
+            <button
+                class="search-button"
+                onclick="searchRecords()"
+            >
+                검색
+            </button>
+
+        </div>
+
+
+        <div class="filters">
+
+            <button
+                class="filter active"
+                onclick="setType(this, 'all')"
+            >
+                전체
+            </button>
+
+            <button
+                class="filter"
+                onclick="setType(this, 'name')"
+            >
+                이름
+            </button>
+
+            <button
+                class="filter"
+                onclick="setType(this, 'topic')"
+            >
+                말씀 주제
+            </button>
+
+            <button
+                class="filter"
+                onclick="setType(this, 'date')"
+            >
+                날짜
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 처음 화면 -->
+
+    <section id="guide">
+
+        <div class="guide-icon">
+            🔎
+        </div>
+
+        <div class="guide-title">
+            기록을 검색해주세요
+        </div>
+
+        <div class="guide-text">
+            이름이나 말씀 주제 또는 날짜를 입력하면<br>
+            해당 기록을 찾아볼 수 있습니다.
+        </div>
+
+    </section>
+
+
+    <!-- 검색 결과 -->
+
+    <section id="resultArea">
+
+        <div class="result-top">
+
+            <div class="result-title">
+                검색 결과
+            </div>
+
+            <div
+                class="result-count"
+                id="resultCount"
+            >
+                0개
+            </div>
+
+        </div>
+
+        <div id="results"></div>
+
+    </section>
+
+
+    <footer>
+        예수 그리스도 후기 성도 교회
+    </footer>
+
+</main>
+
+
+<script>
+
+    let searchType = "all";
+
+
+    /* 검색 종류 */
+
+    function setType(button, type) {
+
+        searchType = type;
+
+        document
+            .querySelectorAll(".filter")
+            .forEach(function(btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+        button.classList.add("active");
+
+        const input =
+            document.getElementById("searchInput");
+
+        if (type === "name") {
+
+            input.placeholder =
+                "이름을 입력하세요";
+
+        }
+        else if (type === "topic") {
+
+            input.placeholder =
+                "말씀 주제를 입력하세요";
+
+        }
+        else if (type === "date") {
+
+            input.placeholder =
+                "예: 2026-01-18";
+
+        }
+        else {
+
+            input.placeholder =
+                "이름, 말씀 주제 또는 날짜를 입력하세요";
+
+        }
+
+        input.focus();
+
+    }
+
+
+    /* 저장된 데이터 */
+
+    function loadRecords() {
+
+        const keys = [
+            "sacramentData",
+            "scheduleData",
+            "sacramentSchedules",
+            "schedules",
+            "records",
+            "sacramentRecords",
+            "wardSchedule"
+        ];
+
+        for (const key of keys) {
+
+            const saved =
+                localStorage.getItem(key);
+
+            if (!saved) {
+                continue;
+            }
+
+            try {
+
+                const data =
+                    JSON.parse(saved);
+
+                if (Array.isArray(data)) {
+                    return data;
+                }
+
+                if (
+                    data &&
+                    typeof data === "object"
+                ) {
+
+                    return Object.keys(data).map(
+                        function(date) {
+
+                            return {
+                                ...data[date],
+                                date:
+                                    data[date].date ||
+                                    date
+                            };
+
+                        }
+                    );
+
+                }
+
+            }
+            catch (error) {
+
+                console.log(error);
+
+            }
+
+        }
+
+        return [];
+
+    }
+
+
+    /* 날짜 */
+
+    function normalizeDate(value) {
+
+        return String(value || "")
+            .replace(/년/g, "-")
+            .replace(/월/g, "-")
+            .replace(/일/g, "")
+            .replace(/\./g, "-")
+            .replace(/\//g, "-")
+            .replace(/\s/g, "")
+            .toLowerCase();
+
+    }
+
+
+    /* 말씀 */
+
+    function getTalks(record) {
+
+        const talks =
+            record.talks ||
+            record.messages ||
+            record.speeches ||
+            [];
+
+        if (!Array.isArray(talks)) {
+
+            return [];
+
+        }
+
+        return talks.map(function(item) {
+
+            if (typeof item === "string") {
+
+                return {
+                    speaker: "",
+                    topic: item
+                };
+
+            }
+
+            return {
+
+                speaker:
+                    item.speaker ||
+                    item.name ||
+                    item.말씀자 ||
+                    "",
+
+                topic:
+                    item.topic ||
+                    item.subject ||
+                    item.title ||
+                    item.주제 ||
+                    ""
+
+            };
+
+        });
+
+    }
+
+
+    /* 이름 검색 */
+
+    function nameMatch(record, query) {
+
+        const fields = [
+
+            record.society,
+            record.openingPrayer,
+            record.blessing,
+            record.passing,
+            record.mainSpeaker,
+            record.closingPrayer
+
+        ];
+
+        if (
+            fields.some(function(value) {
+
+                return String(value || "")
+                    .toLowerCase()
+                    .includes(query);
+
+            })
+        ) {
+
+            return true;
+
+        }
+
+
+        return getTalks(record)
+            .some(function(talk) {
+
+                return String(talk.speaker || "")
+                    .toLowerCase()
+                    .includes(query);
+
+            });
+
+    }
+
+
+    /* 주제 검색 */
+
+    function topicMatch(record, query) {
+
+        return getTalks(record)
+            .some(function(talk) {
+
+                return String(talk.topic || "")
+                    .toLowerCase()
+                    .includes(query);
+
+            });
+
+    }
+
+
+    /* 검색 */
+
+    function searchRecords() {
+
+        const input =
+            document.getElementById("searchInput");
+
+        const query =
+            input.value
+                .trim()
+                .toLowerCase();
+
+        const guide =
+            document.getElementById("guide");
+
+        const resultArea =
+            document.getElementById("resultArea");
+
+        const results =
+            document.getElementById("results");
+
+        const count =
+            document.getElementById("resultCount");
+
+
+        if (!query) {
+
+            guide.style.display = "block";
+            resultArea.style.display = "none";
+
+            return;
+
+        }
+
+
+        guide.style.display = "none";
+        resultArea.style.display = "block";
+
+
+        const records =
+            loadRecords();
+
+
+        const found =
+            records.filter(function(record) {
+
+                const date =
+                    normalizeDate(record.date);
+
+                if (searchType === "date") {
+
+                    return date.includes(
+                        normalizeDate(query)
+                    );
+
+                }
+
+
+                if (searchType === "name") {
+
+                    return nameMatch(
+                        record,
+                        query
+                    );
+
+                }
+
+
+                if (searchType === "topic") {
+
+                    return topicMatch(
+                        record,
+                        query
+                    );
+
+                }
+
+
+                return (
+                    date.includes(
+                        normalizeDate(query)
+                    ) ||
+                    nameMatch(record, query) ||
+                    topicMatch(record, query)
+                );
+
+            });
+
+
+        count.textContent =
+            found.length + "개";
+
+
+        if (found.length === 0) {
+
+            results.innerHTML = `
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        🔎
+                    </div>
+
+                    <div class="empty-title">
+                        검색 결과가 없습니다
+                    </div>
+
+                    <div class="empty-text">
+                        입력한 이름, 말씀 주제 또는 날짜를<br>
+                        다시 확인해주세요.
+                    </div>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        results.innerHTML =
+            found
+                .map(createRecord)
+                .join("");
+
+    }
+
+
+    /* 기록 카드 */
+
+    function createRecord(record) {
+
+        let html = `
+
+            <article class="record">
+
+                <div class="record-date">
+                    📅 ${escapeHtml(
+                        record.date || "날짜 없음"
+                    )}
+                </div>
+
+        `;
+
+
+        addItem("사회", record.society);
+        addItem("개회기도", record.openingPrayer);
+        addItem("성찬찬송", record.sacramentHymn);
+        addItem("성찬축복", record.blessing);
+        addItem("성찬전달", record.passing);
+        addItem("주연사", record.mainSpeaker);
+        addItem("폐회기도", record.closingPrayer);
+
+
+        const talks =
+            getTalks(record);
+
+
+        if (talks.length > 0) {
+
+            html += `
+
+                <div class="message-area">
+
+                    <div class="message-title">
+                        말씀
+                    </div>
+
+            `;
+
+
+            talks.forEach(function(talk) {
+
+                html += `
+
+                    <div class="message">
+
+                        <div class="speaker">
+                            ${escapeHtml(
+                                talk.speaker ||
+                                "말씀자"
+                            )}
+                        </div>
+
+                        <div class="topic">
+                            ${escapeHtml(
+                                talk.topic ||
+                                "주제 없음"
+                            )}
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            html += `</div>`;
+
+        }
+
+
+        html += `</article>`;
+
+
+        return html;
+
+
+        function addItem(label, value) {
+
+            if (
+                value === undefined ||
+                value === null ||
+                String(value).trim() === ""
+            ) {
+
+                return;
+
+            }
+
+
+            html += `
+
+                <div class="item">
+
+                    <div class="label">
+                        ${label}
+                    </div>
+
+                    <div class="value">
+                        ${escapeHtml(value)}
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+    /* HTML 안전 처리 */
+
+    function escapeHtml(value) {
+
+        return String(value || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* 엔터 검색 */
+
+    document
+        .getElementById("searchInput")
+        .addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    searchRecords();
+
+                }
+
+            }
+        );
+
+</script>
+
+</body>
+</html>
+```

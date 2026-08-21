@@ -1,0 +1,3177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JINHAE WARD ADMINISTRATION</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --stone: #d8d4cc;
+    --stone-light: #eeeae2;
+    --stone-dark: #8b877f;
+    --cream: #f7f4ed;
+    --ivory: #fffdf8;
+    --white: #ffffff;
+    --gold: #a88c54;
+    --gold-light: #d1bd8d;
+    --gold-dark: #806b3d;
+    --temple-blue: #273b4d;
+    --deep-blue: #1b2b3a;
+    --blue-light: #40566a;
+    --wood: #604b38;
+    --text: #33312d;
+    --muted: #77736c;
+    --border: #d5cec1;
+    --shadow: rgba(48, 44, 37, 0.12);
+}
+
+body {
+    margin: 0;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        "Malgun Gothic",
+        serif;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(255,255,255,0.8),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #e8e4dc 0%,
+            #f5f1e8 45%,
+            #e4e0d7 100%
+        );
+    color: var(--text);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: relative;
+    background:
+        linear-gradient(
+            180deg,
+            #34495a 0%,
+            #273b4d 50%,
+            #1b2b3a 100%
+        );
+    color: white;
+    text-align: center;
+    padding: 48px 20px 42px;
+    box-shadow:
+        0 8px 28px rgba(28,38,47,0.25);
+    border-bottom: 4px solid var(--gold);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 1px;
+    background: var(--gold-light);
+}
+
+header h1 {
+    margin: 0;
+    font-family:
+        "Baskerville",
+        "Palatino Linotype",
+        "Book Antiqua",
+        Georgia,
+        serif;
+    font-size: 29px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #f8f4e9;
+    text-shadow:
+        0 2px 4px rgba(0,0,0,0.25);
+}
+
+.container {
+    width: 94%;
+    max-width: 1100px;
+    margin: 38px auto;
+}
+
+/* =========================
+   공통 장식
+========================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    position: relative;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.97),
+            rgba(244,241,234,0.97)
+        );
+    padding: 28px 30px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 7px 22px var(--shadow);
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.page-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background:
+        linear-gradient(
+            180deg,
+            var(--gold-light),
+            var(--gold),
+            var(--gold-dark)
+        );
+}
+
+.page-title h2 {
+    margin: 0;
+    padding-left: 8px;
+    font-family:
+        "Baskerville",
+        "Palatino Linotype",
+        Georgia,
+        serif;
+    color: var(--temple-blue);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.page-title p {
+    margin: 9px 0 0;
+    padding-left: 8px;
+    color: var(--muted);
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    font-size: 13px;
+}
+
+.back-button {
+    border: 1px solid var(--gold);
+    background:
+        linear-gradient(
+            180deg,
+            #344b5f,
+            #22384b
+        );
+    color: #f8f3e7;
+    padding: 10px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: 18px;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    transition: 0.2s;
+    box-shadow:
+        0 3px 8px rgba(30,40,50,0.15);
+}
+
+.back-button:hover {
+    background: var(--deep-blue);
+}
+
+/* =========================
+   메인
+========================= */
+
+.main-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.menu-card {
+    position: relative;
+    background:
+        linear-gradient(
+            145deg,
+            #fffefa 0%,
+            #f1eee7 100%
+        );
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 32px 35px;
+    cursor: pointer;
+    box-shadow:
+        0 8px 24px rgba(55,51,44,0.10),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    transition: 0.25s;
+    overflow: hidden;
+}
+
+.menu-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background:
+        linear-gradient(
+            180deg,
+            var(--gold-light),
+            var(--gold),
+            var(--gold-dark)
+        );
+}
+
+.menu-card::after {
+    content: "✦";
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-light);
+    font-size: 23px;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 13px 30px rgba(55,51,44,0.16);
+    border-color: #c4b79f;
+}
+
+.menu-card h2 {
+    margin: 0;
+    font-family:
+        "Baskerville",
+        "Palatino Linotype",
+        Georgia,
+        serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--temple-blue);
+    letter-spacing: 0.5px;
+}
+
+.menu-card p {
+    margin: 10px 0 0;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   출석
+========================= */
+
+.attendance-control {
+    background:
+        linear-gradient(
+            145deg,
+            #fffefa,
+            #f1eee7
+        );
+    padding: 21px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 7px 22px var(--shadow);
+    margin-bottom: 20px;
+}
+
+.date-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.date-area select {
+    padding: 10px 12px;
+    border: 1px solid #c8c0b2;
+    border-radius: 3px;
+    background: #fffefa;
+    color: var(--temple-blue);
+    font-size: 15px;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+}
+
+.date-button {
+    border: 1px solid var(--gold);
+    background:
+        linear-gradient(
+            180deg,
+            #344b5f,
+            #22384b
+        );
+    color: white;
+    padding: 10px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+}
+
+.date-button:hover {
+    background: var(--deep-blue);
+}
+
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 19px;
+}
+
+.summary-box {
+    text-align: center;
+    padding: 15px 8px;
+    border-radius: 4px;
+    border: 1px solid #d7d0c3;
+    background:
+        linear-gradient(
+            145deg,
+            #faf8f2,
+            #e9e5dc
+        );
+}
+
+.summary-box strong {
+    display: block;
+    font-size: 23px;
+    color: var(--temple-blue);
+}
+
+.summary-box span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+}
+
+.attendance-list {
+    background: white;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 7px 22px rgba(45,43,39,0.11);
+    overflow: hidden;
+}
+
+.attendance-header {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    padding: 16px 18px;
+    background:
+        linear-gradient(
+            135deg,
+            #344b5f,
+            #1b2b3a
+        );
+    color: #f7f1df;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 3px solid var(--gold);
+}
+
+.member-row {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    align-items: center;
+    min-height: 58px;
+    padding: 8px 18px;
+    border-bottom: 1px solid #e7e1d7;
+}
+
+.member-row:last-child {
+    border-bottom: none;
+}
+
+.member-row:nth-child(even) {
+    background: #faf8f3;
+}
+
+.member-name {
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    font-size: 15px;
+    color: #333;
+}
+
+.status-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.status-button {
+    min-width: 58px;
+    border: 1px solid #cec5b6;
+    background: white;
+    color: #666;
+    padding: 8px 7px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    transition: 0.15s;
+}
+
+.status-button:hover {
+    background: #eeeae2;
+}
+
+.status-button.attendance-active {
+    background: #506a59;
+    color: white;
+    border-color: #506a59;
+}
+
+.status-button.late-active {
+    background: #a17c48;
+    color: white;
+    border-color: #a17c48;
+}
+
+.status-button.absent-active {
+    background: #875656;
+    color: white;
+    border-color: #875656;
+}
+
+.attendance-help {
+    margin-top: 14px;
+    color: var(--muted);
+    text-align: center;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+    font-size: 12px;
+}
+
+/* =========================
+   성찬표
+========================= */
+
+.control-box {
+    background:
+        linear-gradient(
+            145deg,
+            #fffefa,
+            #f1eee7
+        );
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 7px 22px var(--shadow);
+}
+
+.select-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+select {
+    padding: 10px 14px;
+    border: 1px solid #c8c0b2;
+    border-radius: 3px;
+    font-size: 16px;
+    background-color: white;
+    color: var(--temple-blue);
+}
+
+.arrow-button {
+    border: 1px solid var(--gold);
+    background:
+        linear-gradient(
+            180deg,
+            #344b5f,
+            #22384b
+        );
+    color: white;
+    padding: 10px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.arrow-button:hover {
+    background: var(--deep-blue);
+}
+
+.button-area {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+    box-shadow:
+        0 3px 7px rgba(0,0,0,0.12);
+}
+
+.save-button {
+    background: #536b5b;
+}
+
+.special-button {
+    background: #756185;
+}
+
+.reset-button {
+    background: #9a7045;
+}
+
+.table-box {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 5px;
+    box-shadow:
+        0 7px 24px rgba(31,41,55,0.10);
+    overflow-x: auto;
+    border: 1px solid var(--border);
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 1200px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+th,
+td {
+    border-right: 1px solid #ddd7cc;
+    border-bottom: 1px solid #ddd7cc;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+table tr:first-child th {
+    border-top: 1px solid #d0c8bb;
+}
+
+table tr th:first-child,
+table tr td:first-child {
+    border-left: 1px solid #d0c8bb;
+}
+
+th {
+    background:
+        linear-gradient(
+            180deg,
+            #faf8f2,
+            #e9e5dc
+        );
+    color: #374151;
+}
+
+.category {
+    width: 145px;
+    min-width: 145px;
+    background:
+        linear-gradient(
+            180deg,
+            #dfe2e1,
+            #c9cdcc
+        );
+    color: #29343a;
+    font-weight: 700;
+    font-size: 14px;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+}
+
+.date-header {
+    min-width: 190px;
+    background:
+        linear-gradient(
+            180deg,
+            #f8f5ed,
+            #e4dfd4
+        );
+    color: #263238;
+    padding: 12px 8px;
+}
+
+.date-header span {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.date-header small {
+    display: block;
+    margin-top: 5px;
+    color: #77766f;
+    font-size: 12px;
+}
+
+.special-control {
+    margin-top: 8px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.special-control button {
+    border: 1px solid #b8aa8e;
+    background: #fffdf8;
+    color: #625438;
+    border-radius: 3px;
+    padding: 4px 7px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.editable {
+    min-height: 48px;
+    background-color: #ffffff;
+    cursor: text;
+    white-space: pre-line;
+    color: #374151;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.editable:hover {
+    background-color: #faf8f3;
+}
+
+.editable:focus {
+    outline: none;
+    background-color: #faf8f3;
+    box-shadow:
+        inset 0 0 0 2px var(--gold);
+}
+
+.special-cell {
+    background:
+        linear-gradient(
+            145deg,
+            #f6efdd,
+            #e8dbc0
+        );
+    color: #806b3f;
+}
+
+.special-letter {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.special-empty {
+    background:
+        linear-gradient(
+            145deg,
+            #faf8f1,
+            #eee9de
+        );
+}
+
+/* =========================
+   검색
+========================= */
+
+.search-area {
+    background:
+        linear-gradient(
+            145deg,
+            #fffefa,
+            #f1eee7
+        );
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 7px 22px var(--shadow);
+    margin-bottom: 20px;
+}
+
+.search-title {
+    font-weight: bold;
+    margin-bottom: 9px;
+    color: var(--temple-blue);
+    font-size: 17px;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c8c0b2;
+    border-radius: 4px;
+    font-size: 15px;
+    background: #fffdf9;
+}
+
+.search-area input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow:
+        0 0 0 2px rgba(168,140,84,0.12);
+}
+
+#searchResult {
+    margin-top: 10px;
+    background-color: #eeeae2;
+    border-radius: 5px;
+    padding: 10px;
+    display: none;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.search-item {
+    padding: 15px;
+    border-bottom: 1px solid #d8d0c2;
+    line-height: 1.7;
+    background: white;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+.search-date {
+    font-weight: bold;
+    color: var(--temple-blue);
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.search-detail {
+    margin-left: 5px;
+    color: #444;
+    font-family:
+        Arial,
+        "Malgun Gothic",
+        sans-serif;
+}
+
+.search-category {
+    color: #34495e;
+    font-weight: bold;
+}
+
+.search-status {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.search-status.attendance {
+    background: #e3eee6;
+    color: #526b5a;
+}
+
+.search-status.late {
+    background: #f1e7d7;
+    color: #8b6635;
+}
+
+.search-status.absent {
+    background: #f0dddd;
+    color: #874d4d;
+}
+
+.save-message {
+    text-align: center;
+    color: #536b5b;
+    font-weight: bold;
+    margin-top: 10px;
+    display: none;
+}
+
+/* =========================
+   특별 일정
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(25,32,38,0.58);
+}
+
+.modal-content {
+    background-color: #fffdf9;
+    width: 90%;
+    max-width: 450px;
+    margin: 10% auto;
+    padding: 28px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 15px 45px rgba(0,0,0,0.25);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-family:
+        "Baskerville",
+        "Palatino Linotype",
+        Georgia,
+        serif;
+    color: var(--temple-blue);
+    border-bottom: 1px solid #d8cfbe;
+    padding-bottom: 12px;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cfc5b4;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    border: none;
+    padding: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+}
+
+.modal-save {
+    background-color: #756185;
+}
+
+.modal-close {
+    background-color: #68727a;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 40px 15px 50px;
+    color: #77736c;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+    font-size: 13px;
+}
+
+footer strong {
+    display: block;
+    color: #4b4944;
+    margin-bottom: 7px;
+    font-family:
+        "Baskerville",
+        "Palatino Linotype",
+        Georgia,
+        serif;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px) {
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    header {
+        padding: 31px 15px;
+    }
+
+    header h1 {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .menu-card {
+        padding: 26px;
+    }
+
+    .menu-card::after {
+        right: 17px;
+        font-size: 18px;
+    }
+
+    .attendance-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .attendance-header,
+    .member-row {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-header {
+        text-align: center;
+    }
+
+    .member-row {
+        padding: 13px 15px;
+        gap: 10px;
+    }
+
+    .member-name {
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .status-buttons {
+        justify-content: center;
+    }
+
+    .status-button {
+        flex: 1;
+        max-width: 80px;
+    }
+
+    table {
+        min-width: 1000px;
+    }
+
+    .page-title {
+        padding: 23px 22px;
+    }
+
+    .page-title h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JINHAE WARD ADMINISTRATION</h1>
+</header>
+
+<div class="container">
+
+    <!-- =========================
+         메인 화면
+    ========================= -->
+
+    <div id="mainPage" class="page active">
+
+        <div class="main-menu">
+
+            <div class="menu-card"
+                 onclick="showPage('attendancePage')">
+
+                <h2>출석</h2>
+
+                <p>
+                    회원들의 출석, 지각, 결석을 날짜별로 관리합니다.
+                </p>
+
+            </div>
+
+            <div class="menu-card"
+                 onclick="showPage('sacramentPage')">
+
+                <h2>성찬표 구성</h2>
+
+                <p>
+                    주일별 성찬식 순서와 담당자를 관리합니다.
+                </p>
+
+            </div>
+
+            <div class="menu-card"
+                 onclick="showPage('searchPage')">
+
+                <h2>검색</h2>
+
+                <p>
+                    저장된 출석 및 성찬표 기록을 검색합니다.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         출석 페이지
+    ========================= -->
+
+    <div id="attendancePage" class="page">
+
+        <button class="back-button"
+                onclick="showPage('mainPage')">
+            ← 메인으로
+        </button>
+
+        <div class="page-title">
+
+            <h2>출석 관리</h2>
+
+            <p>
+                날짜를 선택하고 회원별 출석 상태를 기록하세요.
+            </p>
+
+        </div>
+
+
+        <div class="attendance-control">
+
+            <div class="date-area">
+
+                <button class="date-button"
+                        onclick="changeAttendanceDate(-1)">
+                    ◀ 이전
+                </button>
+
+                <select id="attendanceYear"
+                        onchange="attendanceDateChanged()">
+                </select>
+
+                <select id="attendanceMonth"
+                        onchange="attendanceDateChanged()">
+                </select>
+
+                <select id="attendanceDay"
+                        onchange="attendanceDateChanged()">
+                </select>
+
+                <button class="date-button"
+                        onclick="changeAttendanceDate(1)">
+                    다음 ▶
+                </button>
+
+            </div>
+
+
+            <div class="attendance-summary">
+
+                <div class="summary-box">
+                    <strong id="totalCount">0</strong>
+                    <span>전체 회원</span>
+                </div>
+
+                <div class="summary-box">
+                    <strong id="presentCount">0</strong>
+                    <span>출석</span>
+                </div>
+
+                <div class="summary-box">
+                    <strong id="lateCount">0</strong>
+                    <span>지각</span>
+                </div>
+
+                <div class="summary-box">
+                    <strong id="absentCount">0</strong>
+                    <span>결석</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="attendance-list">
+
+            <div class="attendance-header">
+
+                <div>회원 이름</div>
+
+                <div style="text-align:right;">
+                    출석 상태
+                </div>
+
+            </div>
+
+            <div id="memberList"></div>
+
+        </div>
+
+
+        <div class="attendance-help">
+            출석 상태를 누르면 같은 상태를 한 번 더 눌렀을 때 초기화됩니다.
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         성찬표 페이지
+    ========================= -->
+
+    <div id="sacramentPage" class="page">
+
+        <button class="back-button"
+                onclick="showPage('mainPage')">
+            ← 메인으로
+        </button>
+
+        <div class="page-title">
+
+            <h2>성찬표 구성</h2>
+
+            <p>
+                주일별 성찬식 순서를 관리합니다.
+            </p>
+
+        </div>
+
+
+        <div class="control-box">
+
+            <div class="select-area">
+
+                <button class="arrow-button"
+                        onclick="changeMonth(-1)">
+                    ◀ 이전
+                </button>
+
+                <select id="yearSelect"
+                        onchange="changeYear">
+                </select>
+
+                <select id="monthSelect"
+                        onchange="changeMonthSelect()">
+
+                    <option value="0">1월</option>
+                    <option value="1">2월</option>
+                    <option value="2">3월</option>
+                    <option value="3">4월</option>
+                    <option value="4">5월</option>
+                    <option value="5">6월</option>
+                    <option value="6">7월</option>
+                    <option value="7">8월</option>
+                    <option value="8">9월</option>
+                    <option value="9">10월</option>
+                    <option value="10">11월</option>
+                    <option value="11">12월</option>
+
+                </select>
+
+                <button class="arrow-button"
+                        onclick="changeMonth(1)">
+                    다음 ▶
+                </button>
+
+            </div>
+
+
+            <div class="button-area">
+
+                <button class="main-button save-button"
+                        onclick="saveAll()">
+                    저장하기
+                </button>
+
+                <button class="main-button special-button"
+                        onclick="openSpecialModal()">
+                    특별 일정
+                </button>
+
+                <button class="main-button reset-button"
+                        onclick="resetCurrentMonth()">
+                    현재 달 초기화
+                </button>
+
+            </div>
+
+
+            <div id="saveMessage"
+                 class="save-message">
+                저장되었습니다.
+            </div>
+
+        </div>
+
+
+        <div class="table-box">
+
+            <table id="scheduleTable"></table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         검색 페이지
+    ========================= -->
+
+    <div id="searchPage" class="page">
+
+        <button class="back-button"
+                onclick="showPage('mainPage')">
+            ← 메인으로
+        </button>
+
+        <div class="page-title">
+
+            <h2>기록 검색</h2>
+
+            <p>
+                출석 및 성찬표의 저장된 기록을 검색합니다.
+            </p>
+
+        </div>
+
+
+        <div class="search-area">
+
+            <div class="search-title">
+                검색
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="회원 이름 / 날짜 / 출석 / 지각 / 결석 / 말씀자 / 주제 검색"
+                oninput="searchAll()">
+
+        </div>
+
+
+        <div id="searchResult"></div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <strong>
+        예수 그리스도 후기 성도 교회
+    </strong>
+
+</footer>
+
+
+<!-- =========================
+     특별 일정 모달
+========================= -->
+
+<div id="specialModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>특별 일정</h2>
+
+        <label>날짜</label>
+
+        <select id="specialDate"></select>
+
+        <label>특별 일정 이름</label>
+
+        <input
+            type="text"
+            id="specialName"
+            maxlength="20"
+            placeholder="예: 연차대회">
+
+        <div class="modal-buttons">
+
+            <button class="modal-save"
+                    onclick="saveSpecial()">
+                저장
+            </button>
+
+            <button class="modal-close"
+                    onclick="closeSpecialModal()">
+                취소
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   회원 명단
+===================================================== */
+
+const members = [
+    "강영화",
+    "구민서",
+    "권민슬",
+    "권순길",
+    "권시경",
+    "권유정",
+    "권혜정",
+    "김귀애",
+    "김규동",
+    "김단아",
+    "김민재",
+    "김민준",
+    "김범수",
+    "김선택",
+    "김수동",
+    "김시현",
+    "김용수",
+    "김용호",
+    "김유택",
+    "김은광",
+    "김예진",
+    "김정옥",
+    "김지경",
+    "김창숙",
+    "김충석",
+    "김혜경",
+    "도미영",
+    "명성호",
+    "문서현",
+    "문재근",
+    "문정현",
+    "박성인",
+    "박영화",
+    "박을임",
+    "박장미",
+    "박정자",
+    "박해원",
+    "방건희",
+    "배주미",
+    "백길선",
+    "엄말영",
+    "양연희",
+    "이규태",
+    "이나혜",
+    "이난주",
+    "이명창",
+    "이미란",
+    "이성재",
+    "이소현",
+    "이송근",
+    "이승욱",
+    "이영섭",
+    "이채진",
+    "이희숙",
+    "전미경",
+    "전은정",
+    "정안채",
+    "정승윤",
+    "조현영",
+    "조호숙",
+    "진해 1장로님들",
+    "진해 2장로님들",
+    "최걸용",
+    "최정아",
+    "최홍식",
+    "하늘가빈",
+    "하늘예린",
+    "하민지",
+    "하정욱",
+    "한시인",
+    "한종완",
+    "홍미화",
+    "황점련",
+    "황효연",
+    "아스핀",
+    "크릴리자"
+];
+
+
+/* =====================================================
+   출석 데이터
+===================================================== */
+
+let attendanceData = {};
+
+try {
+
+    attendanceData =
+        JSON.parse(
+            localStorage.getItem("churchAttendance")
+        ) || {};
+
+} catch(error) {
+
+    attendanceData = {};
+
+}
+
+
+/* =====================================================
+   출석 날짜
+===================================================== */
+
+let attendanceDate = new Date();
+
+let attendanceYear =
+    attendanceDate.getFullYear();
+
+let attendanceMonth =
+    attendanceDate.getMonth();
+
+let attendanceDay =
+    attendanceDate.getDate();
+
+
+/* =====================================================
+   페이지 이동
+===================================================== */
+
+function showPage(pageId) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page) {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+    if(pageId === "attendancePage") {
+
+        renderAttendance();
+
+    }
+
+
+    if(pageId === "sacramentPage") {
+
+        renderTable();
+
+    }
+
+}
+
+
+/* =====================================================
+   출석 날짜 목록
+===================================================== */
+
+function createAttendanceDateSelects() {
+
+    const yearSelect =
+        document.getElementById("attendanceYear");
+
+    const monthSelect =
+        document.getElementById("attendanceMonth");
+
+    const daySelect =
+        document.getElementById("attendanceDay");
+
+
+    yearSelect.innerHTML = "";
+
+
+    for(let year = 2020; year <= 2035; year++) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = year;
+
+        option.textContent =
+            year + "년";
+
+        yearSelect.appendChild(option);
+
+    }
+
+
+    monthSelect.innerHTML = "";
+
+
+    for(let month = 1; month <= 12; month++) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = month - 1;
+
+        option.textContent =
+            month + "월";
+
+        monthSelect.appendChild(option);
+
+    }
+
+
+    updateAttendanceDays();
+
+
+    yearSelect.value =
+        attendanceYear;
+
+    monthSelect.value =
+        attendanceMonth;
+
+    daySelect.value =
+        attendanceDay;
+
+}
+
+
+/* =====================================================
+   날짜의 일수 만들기
+===================================================== */
+
+function updateAttendanceDays() {
+
+    const daySelect =
+        document.getElementById("attendanceDay");
+
+
+    const year =
+        Number(
+            document.getElementById("attendanceYear").value
+        );
+
+
+    const month =
+        Number(
+            document.getElementById("attendanceMonth").value
+        );
+
+
+    const lastDay =
+        new Date(
+            year,
+            month + 1,
+            0
+        ).getDate();
+
+
+    daySelect.innerHTML = "";
+
+
+    for(let day = 1; day <= lastDay; day++) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = day;
+
+        option.textContent =
+            day + "일";
+
+        daySelect.appendChild(option);
+
+    }
+
+}
+
+
+/* =====================================================
+   출석 날짜 변경
+===================================================== */
+
+function attendanceDateChanged() {
+
+    updateAttendanceDays();
+
+
+    attendanceYear =
+        Number(
+            document.getElementById("attendanceYear").value
+        );
+
+
+    attendanceMonth =
+        Number(
+            document.getElementById("attendanceMonth").value
+        );
+
+
+    attendanceDay =
+        Number(
+            document.getElementById("attendanceDay").value
+        );
+
+
+    renderAttendance();
+
+}
+
+
+/* =====================================================
+   출석 날짜 이전 / 다음
+===================================================== */
+
+function changeAttendanceDate(amount) {
+
+    const date =
+        new Date(
+            attendanceYear,
+            attendanceMonth,
+            attendanceDay
+        );
+
+
+    date.setDate(
+        date.getDate() + amount
+    );
+
+
+    attendanceYear =
+        date.getFullYear();
+
+    attendanceMonth =
+        date.getMonth();
+
+    attendanceDay =
+        date.getDate();
+
+
+    createAttendanceDateSelects();
+
+
+    document.getElementById("attendanceYear").value =
+        attendanceYear;
+
+
+    document.getElementById("attendanceMonth").value =
+        attendanceMonth;
+
+
+    updateAttendanceDays();
+
+
+    document.getElementById("attendanceDay").value =
+        attendanceDay;
+
+
+    renderAttendance();
+
+}
+
+
+/* =====================================================
+   출석 날짜 키
+===================================================== */
+
+function getAttendanceKey() {
+
+    return (
+        attendanceYear +
+        "-" +
+        String(attendanceMonth + 1).padStart(2,"0") +
+        "-" +
+        String(attendanceDay).padStart(2,"0")
+    );
+
+}
+
+
+/* =====================================================
+   출석 데이터 저장
+===================================================== */
+
+function saveAttendance() {
+
+    localStorage.setItem(
+        "churchAttendance",
+        JSON.stringify(attendanceData)
+    );
+
+}
+
+
+/* =====================================================
+   출석 상태 변경
+===================================================== */
+
+function changeStatus(member, status) {
+
+    const key =
+        getAttendanceKey();
+
+
+    if(!attendanceData[key]) {
+
+        attendanceData[key] = {};
+
+    }
+
+
+    if(attendanceData[key][member] === status) {
+
+        delete attendanceData[key][member];
+
+    } else {
+
+        attendanceData[key][member] = status;
+
+    }
+
+
+    saveAttendance();
+
+    renderAttendance();
+
+}
+
+
+/* =====================================================
+   출석 화면 출력
+===================================================== */
+
+function renderAttendance() {
+
+    const key =
+        getAttendanceKey();
+
+
+    if(!attendanceData[key]) {
+
+        attendanceData[key] = {};
+
+    }
+
+
+    const list =
+        document.getElementById("memberList");
+
+
+    list.innerHTML = "";
+
+
+    members.forEach(function(member) {
+
+        const status =
+            attendanceData[key][member] || "";
+
+
+        const row =
+            document.createElement("div");
+
+
+        row.className =
+            "member-row";
+
+
+        row.innerHTML = `
+
+            <div class="member-name">
+                ${escapeHtml(member)}
+            </div>
+
+            <div class="status-buttons">
+
+                <button
+                    class="status-button ${
+                        status === "출석"
+                        ? "attendance-active"
+                        : ""
+                    }"
+                    onclick="changeStatus('${escapeAttribute(member)}','출석')">
+                    출석
+                </button>
+
+                <button
+                    class="status-button ${
+                        status === "지각"
+                        ? "late-active"
+                        : ""
+                    }"
+                    onclick="changeStatus('${escapeAttribute(member)}','지각')">
+                    지각
+                </button>
+
+                <button
+                    class="status-button ${
+                        status === "결석"
+                        ? "absent-active"
+                        : ""
+                    }"
+                    onclick="changeStatus('${escapeAttribute(member)}','결석')">
+                    결석
+                </button>
+
+            </div>
+        `;
+
+
+        list.appendChild(row);
+
+    });
+
+
+    updateAttendanceSummary();
+
+}
+
+
+/* =====================================================
+   출석 통계
+===================================================== */
+
+function updateAttendanceSummary() {
+
+    const key =
+        getAttendanceKey();
+
+
+    const data =
+        attendanceData[key] || {};
+
+
+    let present = 0;
+    let late = 0;
+    let absent = 0;
+
+
+    members.forEach(function(member) {
+
+        if(data[member] === "출석") {
+            present++;
+        }
+
+        if(data[member] === "지각") {
+            late++;
+        }
+
+        if(data[member] === "결석") {
+            absent++;
+        }
+
+    });
+
+
+    document.getElementById("totalCount").textContent =
+        members.length;
+
+    document.getElementById("presentCount").textContent =
+        present;
+
+    document.getElementById("lateCount").textContent =
+        late;
+
+    document.getElementById("absentCount").textContent =
+        absent;
+
+}
+
+
+/* =====================================================
+   검색
+===================================================== */
+
+function searchAll() {
+
+    const input =
+        document.getElementById("searchInput");
+
+
+    const result =
+        document.getElementById("searchResult");
+
+
+    const keyword =
+        input.value
+            .trim()
+            .toLowerCase();
+
+
+    if(!keyword) {
+
+        result.style.display = "none";
+        result.innerHTML = "";
+
+        return;
+
+    }
+
+
+    let html = "";
+    let found = 0;
+
+
+    Object.keys(attendanceData)
+        .sort()
+        .forEach(function(dateKey) {
+
+            const dayData =
+                attendanceData[dateKey];
+
+
+            if(!dayData) {
+                return;
+            }
+
+
+            members.forEach(function(member) {
+
+                const status =
+                    dayData[member] || "미기록";
+
+
+                const text =
+                    (
+                        dateKey +
+                        " " +
+                        member +
+                        " " +
+                        status
+                    ).toLowerCase();
+
+
+                if(text.includes(keyword)) {
+
+                    found++;
+
+
+                    let statusClass = "";
+
+
+                    if(status === "출석") {
+                        statusClass = "attendance";
+                    }
+
+
+                    if(status === "지각") {
+                        statusClass = "late";
+                    }
+
+
+                    if(status === "결석") {
+                        statusClass = "absent";
+                    }
+
+
+                    html += `
+
+                        <div class="search-item">
+
+                            <div class="search-date">
+                                출석 기록
+                            </div>
+
+                            <div class="search-detail">
+
+                                <strong>
+                                    ${formatAttendanceDate(dateKey)}
+                                </strong>
+
+                            </div>
+
+                            <div class="search-detail">
+
+                                회원 :
+                                <strong>
+                                    ${escapeHtml(member)}
+                                </strong>
+
+                            </div>
+
+                            <div class="search-detail">
+
+                                상태 :
+
+                                <span class="search-status ${statusClass}">
+                                    ${escapeHtml(status)}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+
+            });
+
+        });
+
+
+    Object.keys(schedules)
+        .sort()
+        .forEach(function(monthKey) {
+
+            const monthData =
+                schedules[monthKey];
+
+
+            if(!monthData) {
+                return;
+            }
+
+
+            Object.keys(monthData)
+                .sort()
+                .forEach(function(dateKey) {
+
+                    const dayData =
+                        monthData[dateKey];
+
+
+                    if(!dayData) {
+                        return;
+                    }
+
+
+                    const year =
+                        monthKey.substring(0,4);
+
+
+                    const fullDate =
+                        year +
+                        "년 " +
+                        dateKey.replace("/", "월 ") +
+                        "일";
+
+
+                    categories.forEach(function(category) {
+
+                        const value =
+                            String(
+                                dayData[category] || ""
+                            ).trim();
+
+
+                        if(!value) {
+                            return;
+                        }
+
+
+                        const text =
+                            (
+                                fullDate +
+                                " " +
+                                category +
+                                " " +
+                                value
+                            ).toLowerCase();
+
+
+                        if(text.includes(keyword)) {
+
+                            found++;
+
+
+                            html += `
+
+                                <div class="search-item">
+
+                                    <div class="search-date">
+                                        성찬표 기록
+                                    </div>
+
+                                    <div class="search-detail">
+
+                                        날짜 :
+                                        <strong>
+                                            ${escapeHtml(fullDate)}
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="search-detail">
+
+                                        ${escapeHtml(category)}
+                                        :
+                                        ${escapeHtml(value)}
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }
+
+                    });
+
+
+                    if(dayData.special) {
+
+                        const text =
+                            (
+                                fullDate +
+                                " 특별 일정 " +
+                                dayData.special
+                            ).toLowerCase();
+
+
+                        if(text.includes(keyword)) {
+
+                            found++;
+
+
+                            html += `
+
+                                <div class="search-item">
+
+                                    <div class="search-date">
+                                        특별 일정
+                                    </div>
+
+                                    <div class="search-detail">
+
+                                        날짜 :
+                                        <strong>
+                                            ${escapeHtml(fullDate)}
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="search-detail">
+
+                                        특별 일정 :
+                                        ${escapeHtml(dayData.special)}
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }
+
+                    }
+
+                });
+
+        });
+
+
+    if(found === 0) {
+
+        html = `
+
+            <div class="search-item">
+
+                검색 결과가 없습니다.
+
+                <br>
+
+                <span style="color:#777;">
+
+                    회원 이름, 날짜, 출석, 지각, 결석,
+                    말씀자 또는 주제를 검색해보세요.
+
+                </span>
+
+            </div>
+
+        `;
+
+    }
+
+
+    result.innerHTML = html;
+
+    result.style.display = "block";
+
+}
+
+
+/* =====================================================
+   날짜 표시
+===================================================== */
+
+function formatAttendanceDate(key) {
+
+    const parts =
+        key.split("-");
+
+
+    if(parts.length !== 3) {
+        return key;
+    }
+
+
+    return (
+        parts[0] +
+        "년 " +
+        Number(parts[1]) +
+        "월 " +
+        Number(parts[2]) +
+        "일"
+    );
+
+}
+
+
+/* =====================================================
+   성찬표
+===================================================== */
+
+const categories = [
+    "사회",
+    "개회찬송",
+    "개회기도",
+    "성찬찬송",
+    "성찬축복",
+    "성찬전달",
+    "말씀자 1",
+    "주제 1",
+    "말씀자 2",
+    "주제 2",
+    "중간찬송",
+    "주연사",
+    "폐회찬송",
+    "폐회기도"
+];
+
+
+let currentYear = 2026;
+
+let currentMonth = 0;
+
+let schedules = {};
+
+
+try {
+
+    schedules =
+        JSON.parse(
+            localStorage.getItem("churchSchedules")
+        ) || {};
+
+} catch(error) {
+
+    schedules = {};
+
+}
+
+
+/* =====================================================
+   페이지 로딩
+===================================================== */
+
+window.onload = function() {
+
+    createYearList();
+
+
+    document.getElementById("yearSelect").value =
+        currentYear;
+
+
+    document.getElementById("monthSelect").value =
+        currentMonth;
+
+
+    createAttendanceDateSelects();
+
+
+    renderTable();
+
+
+    renderAttendance();
+
+};
+
+
+/* =====================================================
+   성찬표 연도
+===================================================== */
+
+function createYearList() {
+
+    const select =
+        document.getElementById("yearSelect");
+
+
+    select.innerHTML = "";
+
+
+    for(let year = 2020; year <= 2035; year++) {
+
+        const option =
+            document.createElement("option");
+
+
+        option.value = year;
+
+
+        option.textContent =
+            year + "년";
+
+
+        if(year === currentYear) {
+
+            option.selected = true;
+
+        }
+
+
+        select.appendChild(option);
+
+    }
+
+}
+
+
+function changeYear() {
+
+    currentYear =
+        Number(
+            document.getElementById("yearSelect").value
+        );
+
+
+    renderTable();
+
+}
+
+
+function changeMonthSelect() {
+
+    currentMonth =
+        Number(
+            document.getElementById("monthSelect").value
+        );
+
+
+    renderTable();
+
+}
+
+
+function changeMonth(amount) {
+
+    currentMonth += amount;
+
+
+    if(currentMonth < 0) {
+
+        currentMonth = 11;
+        currentYear--;
+
+    }
+
+
+    if(currentMonth > 11) {
+
+        currentMonth = 0;
+        currentYear++;
+
+    }
+
+
+    createYearList();
+
+
+    document.getElementById("monthSelect").value =
+        currentMonth;
+
+
+    renderTable();
+
+}
+
+
+/* =====================================================
+   일요일 목록
+===================================================== */
+
+function getSundays(year, month) {
+
+    const sundays = [];
+
+
+    const date =
+        new Date(year, month, 1);
+
+
+    while(date.getMonth() === month) {
+
+        if(date.getDay() === 0) {
+
+            sundays.push(
+                new Date(date)
+            );
+
+        }
+
+
+        date.setDate(
+            date.getDate() + 1
+        );
+
+    }
+
+
+    return sundays;
+
+}
+
+
+function formatDate(date) {
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(2,"0");
+
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(2,"0");
+
+
+    return month + "/" + day;
+
+}
+
+
+function getMonthKey() {
+
+    return (
+        currentYear +
+        "-" +
+        String(currentMonth + 1).padStart(2,"0")
+    );
+
+}
+
+
+function prepareMonthData() {
+
+    const monthKey =
+        getMonthKey();
+
+
+    if(!schedules[monthKey]) {
+
+        schedules[monthKey] = {};
+
+    }
+
+
+    const sundays =
+        getSundays(
+            currentYear,
+            currentMonth
+        );
+
+
+    sundays.forEach(function(date) {
+
+        const dateKey =
+            formatDate(date);
+
+
+        if(!schedules[monthKey][dateKey]) {
+
+            schedules[monthKey][dateKey] = {};
+
+        }
+
+
+        categories.forEach(function(category) {
+
+            if(
+                schedules[monthKey][dateKey][category]
+                === undefined
+            ) {
+
+                schedules[monthKey][dateKey][category] = "";
+
+            }
+
+        });
+
+    });
+
+}
+
+
+/* =====================================================
+   성찬표 출력
+===================================================== */
+
+function renderTable() {
+
+    prepareMonthData();
+
+
+    const table =
+        document.getElementById("scheduleTable");
+
+
+    table.innerHTML = "";
+
+
+    const monthKey =
+        getMonthKey();
+
+
+    const sundays =
+        getSundays(
+            currentYear,
+            currentMonth
+        );
+
+
+    let header = "<tr>";
+
+
+    header += `
+
+        <th class="category">
+            항목
+        </th>
+
+    `;
+
+
+    sundays.forEach(function(date) {
+
+        const dateKey =
+            formatDate(date);
+
+
+        const special =
+            schedules[monthKey][dateKey].special || "";
+
+
+        header += `
+
+            <th class="date-header">
+
+                <span>
+                    ${dateKey}
+                </span>
+
+                <small>
+                    일요일
+                </small>
+
+                ${
+                    special
+                    ?
+                    `
+
+                    <div class="special-control">
+
+                        <button
+                            onclick="editSpecial('${dateKey}')">
+                            특별일정 수정
+                        </button>
+
+                        <button
+                            onclick="deleteSpecial('${dateKey}')">
+                            특별일정 해제
+                        </button>
+
+                    </div>
+
+                    `
+                    :
+                    ""
+                }
+
+            </th>
+
+        `;
+
+    });
+
+
+    header += "</tr>";
+
+
+    table.innerHTML = header;
+
+
+    categories.forEach(function(category,rowIndex) {
+
+        let row = "<tr>";
+
+
+        row += `
+
+            <th class="category">
+                ${escapeHtml(category)}
+            </th>
+
+        `;
+
+
+        sundays.forEach(function(date) {
+
+            const dateKey =
+                formatDate(date);
+
+
+            const dayData =
+                schedules[monthKey][dateKey];
+
+
+            if(dayData.special) {
+
+                const letters =
+                    Array.from(
+                        dayData.special
+                    );
+
+
+                if(rowIndex < letters.length) {
+
+                    row += `
+
+                        <td class="special-cell">
+
+                            <div class="special-letter">
+
+                                ${escapeHtml(
+                                    letters[rowIndex]
+                                )}
+
+                            </div>
+
+                        </td>
+
+                    `;
+
+                } else {
+
+                    row += `
+
+                        <td class="special-empty"></td>
+
+                    `;
+
+                }
+
+            } else {
+
+                const value =
+                    dayData[category] || "";
+
+
+                row += `
+
+                    <td
+                        class="editable"
+                        contenteditable="true"
+                        data-date="${dateKey}"
+                        data-category="${escapeAttribute(category)}"
+                        oninput="updateCell(this)"
+                    >${escapeHtml(value)}</td>
+
+                `;
+
+            }
+
+        });
+
+
+        row += "</tr>";
+
+
+        table.innerHTML += row;
+
+    });
+
+}
+
+
+/* =====================================================
+   성찬표 셀 수정
+===================================================== */
+
+function updateCell(element) {
+
+    const date =
+        element.dataset.date;
+
+
+    const category =
+        element.dataset.category;
+
+
+    const monthKey =
+        getMonthKey();
+
+
+    if(!schedules[monthKey]) {
+
+        schedules[monthKey] = {};
+
+    }
+
+
+    if(!schedules[monthKey][date]) {
+
+        schedules[monthKey][date] = {};
+
+    }
+
+
+    schedules[monthKey][date][category] =
+        element.innerText.trim();
+
+}
+
+
+/* =====================================================
+   성찬표 저장
+===================================================== */
+
+function saveAll() {
+
+    document
+        .querySelectorAll(".editable")
+        .forEach(function(cell) {
+
+            updateCell(cell);
+
+        });
+
+
+    localStorage.setItem(
+        "churchSchedules",
+        JSON.stringify(schedules)
+    );
+
+
+    const message =
+        document.getElementById("saveMessage");
+
+
+    message.style.display = "block";
+
+
+    setTimeout(function() {
+
+        message.style.display = "none";
+
+    },2000);
+
+
+    if(
+        document
+        .getElementById("searchInput")
+        .value.trim() !== ""
+    ) {
+
+        searchAll();
+
+    }
+
+}
+
+
+/* =====================================================
+   현재 달 초기화
+===================================================== */
+
+function resetCurrentMonth() {
+
+    const answer =
+        confirm(
+            currentYear +
+            "년 " +
+            (currentMonth + 1) +
+            "월의 모든 내용을 지울까요?"
+        );
+
+
+    if(!answer) {
+
+        return;
+
+    }
+
+
+    const monthKey =
+        getMonthKey();
+
+
+    const sundays =
+        getSundays(
+            currentYear,
+            currentMonth
+        );
+
+
+    sundays.forEach(function(date) {
+
+        const dateKey =
+            formatDate(date);
+
+
+        schedules[monthKey][dateKey] = {};
+
+
+        categories.forEach(function(category) {
+
+            schedules[monthKey][dateKey][category] = "";
+
+        });
+
+    });
+
+
+    localStorage.setItem(
+        "churchSchedules",
+        JSON.stringify(schedules)
+    );
+
+
+    renderTable();
+
+    searchAll();
+
+}
+
+
+/* =====================================================
+   특별 일정 모달
+===================================================== */
+
+function openSpecialModal() {
+
+    const modal =
+        document.getElementById("specialModal");
+
+
+    const dateSelect =
+        document.getElementById("specialDate");
+
+
+    dateSelect.innerHTML = "";
+
+
+    const sundays =
+        getSundays(
+            currentYear,
+            currentMonth
+        );
+
+
+    sundays.forEach(function(date) {
+
+        const dateKey =
+            formatDate(date);
+
+
+        const option =
+            document.createElement("option");
+
+
+        option.value =
+            dateKey;
+
+
+        option.textContent =
+            dateKey;
+
+
+        dateSelect.appendChild(option);
+
+    });
+
+
+    document.getElementById("specialName").value =
+        "";
+
+
+    modal.style.display = "block";
+
+}
+
+
+function saveSpecial() {
+
+    const date =
+        document.getElementById("specialDate").value;
+
+
+    const name =
+        document
+        .getElementById("specialName")
+        .value
+        .trim();
+
+
+    if(!date) {
+
+        alert("날짜를 선택해주세요.");
+
+        return;
+
+    }
+
+
+    if(!name) {
+
+        alert("특별 일정 이름을 입력해주세요.");
+
+        return;
+
+    }
+
+
+    if(Array.from(name).length > 20) {
+
+        alert(
+            "특별 일정은 최대 20글자까지 입력할 수 있습니다."
+        );
+
+        return;
+
+    }
+
+
+    const monthKey =
+        getMonthKey();
+
+
+    if(!schedules[monthKey][date]) {
+
+        schedules[monthKey][date] = {};
+
+    }
+
+
+    schedules[monthKey][date].special =
+        name;
+
+
+    localStorage.setItem(
+        "churchSchedules",
+        JSON.stringify(schedules)
+    );
+
+
+    closeSpecialModal();
+
+    renderTable();
+
+}
+
+
+function editSpecial(date) {
+
+    const monthKey =
+        getMonthKey();
+
+
+    const current =
+        schedules[monthKey][date].special || "";
+
+
+    const dateSelect =
+        document.getElementById("specialDate");
+
+
+    dateSelect.innerHTML = "";
+
+
+    const option =
+        document.createElement("option");
+
+
+    option.value = date;
+
+    option.textContent = date;
+
+
+    dateSelect.appendChild(option);
+
+
+    document.getElementById("specialDate").value =
+        date;
+
+
+    document.getElementById("specialName").value =
+        current;
+
+
+    document.getElementById("specialModal").style.display =
+        "block";
+
+}
+
+
+function deleteSpecial(date) {
+
+    const answer =
+        confirm(
+            date +
+            "의 특별 일정을 해제할까요?"
+        );
+
+
+    if(!answer) {
+
+        return;
+
+    }
+
+
+    const monthKey =
+        getMonthKey();
+
+
+    delete schedules[monthKey][date].special;
+
+
+    localStorage.setItem(
+        "churchSchedules",
+        JSON.stringify(schedules)
+    );
+
+
+    renderTable();
+
+}
+
+
+function closeSpecialModal() {
+
+    document.getElementById("specialModal").style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   안전한 HTML 처리
+===================================================== */
+
+function escapeHtml(text) {
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function escapeAttribute(text) {
+
+    return String(text)
+        .replace(/\\/g,"\\\\")
+        .replace(/'/g,"\\'");
+
+}
+
+
+/* =====================================================
+   모달 바깥 클릭
+===================================================== */
+
+window.onclick = function(event) {
+
+    const modal =
+        document.getElementById("specialModal");
+
+
+    if(event.target === modal) {
+
+        closeSpecialModal();
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
